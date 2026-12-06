@@ -1,0 +1,66 @@
+.rio-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rio-ring--sm {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.rio-ring--md {
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+}
+
+.rio-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Start the fill at 12 o'clock */
+  transform: rotate(-90deg);
+}
+
+.rio-ring__track,
+.rio-ring__fill {
+  fill: none;
+  stroke-width: 4;
+}
+
+.rio-ring--sm .rio-ring__track,
+.rio-ring--sm .rio-ring__fill {
+  stroke-width: 6;
+}
+
+.rio-ring__track {
+  stroke: var(--color-ring-track);
+}
+
+.rio-ring__fill {
+  stroke: var(--color-ring-fill);
+  stroke-linecap: round;
+  /* Rare moment (a setup step completing), so it can take its time */
+  transition:
+    stroke-dashoffset var(--duration-celebrate) var(--ease-in-out),
+    stroke var(--duration-normal) ease;
+}
+
+/* A round cap would leave a dot at zero */
+.rio-ring--empty .rio-ring__fill {
+  opacity: 0;
+}
+
+.rio-ring--complete .rio-ring__fill {
+  stroke: var(--color-ring-fill-complete);
+}
+
+.rio-ring__count {
+  position: relative;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}

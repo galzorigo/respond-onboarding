@@ -1,0 +1,236 @@
+.rio-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rio-step {
+  position: relative;
+  border-radius: var(--radius-xl);
+  transition:
+    background-color var(--duration-slow) ease,
+    box-shadow var(--duration-slow) ease;
+  /* First load only. Rare, so a short stagger is allowed. */
+  animation: rio-step-in var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--rio-step-index, 0) * var(--stagger-step));
+}
+
+@keyframes rio-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-shift));
+  }
+}
+
+.rio-step--expanded {
+  background: var(--color-bg-surface);
+  box-shadow: 0 0 0 var(--border-width) var(--color-border), var(--shadow-sm);
+}
+
+/* Connector line between markers */
+.rio-step:not(.rio-step--last)::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--space-4) + var(--size-step-marker) / 2);
+  top: calc(var(--space-4) + var(--size-step-marker) + var(--space-1));
+  bottom: calc(var(--space-1) * -1 - var(--space-1));
+  width: var(--border-width);
+  background: var(--color-border);
+  transition:
+    background-color var(--duration-celebrate) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.rio-step--expanded::after {
+  opacity: 0;
+}
+
+.rio-step--complete:not(.rio-step--last)::after {
+  background: var(--color-border-success);
+}
+
+/* Header */
+.rio-step__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+button.rio-step__header {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rio-step:not(.rio-step--expanded) button.rio-step__header:hover {
+    background: var(--color-bg-hover);
+  }
+}
+
+/* Marker */
+.rio-step__marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-step-marker);
+  height: var(--size-step-marker);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-normal) ease,
+    border-color var(--duration-normal) ease,
+    color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease;
+}
+
+.rio-step--active .rio-step__marker {
+  border-color: var(--color-bg-primary);
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-primary);
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--color-bg-accent-subtle);
+}
+
+.rio-step--complete .rio-step__marker {
+  border-color: var(--color-border-success);
+  background: var(--color-bg-success);
+}
+
+.rio-step__number {
+  transition: opacity var(--duration-fast) ease;
+}
+
+.rio-step--complete .rio-step__number {
+  opacity: 0;
+}
+
+.rio-step__check {
+  position: absolute;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  padding: var(--space-0-5);
+  fill: none;
+  stroke: var(--color-text-on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* The check draws itself when a step completes */
+.rio-step--complete .rio-step__check {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--duration-slow) var(--ease-out) var(--duration-fast);
+}
+
+/* Text */
+.rio-step__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+  padding-top: var(--space-0-5);
+}
+
+.rio-step__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-text-strong);
+}
+
+.rio-step--upcoming .rio-step__title,
+.rio-step--skipped .rio-step__title {
+  color: var(--color-text-muted);
+}
+
+.rio-step__tag {
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-hover);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+}
+
+.rio-step__subtitle {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+}
+
+.rio-step--complete .rio-step__subtitle {
+  color: var(--color-text-success);
+}
+
+.rio-step__meta {
+  flex-shrink: 0;
+  padding-top: var(--space-0-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Body. Grid rows animate height without measuring. Accordion is the
+   one place height animation is accepted. */
+.rio-step__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-slow) var(--ease-in-out);
+}
+
+.rio-step--expanded .rio-step__body {
+  grid-template-rows: 1fr;
+}
+
+.rio-step__body-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rio-step__content {
+  padding: 0 var(--space-4) var(--space-5) calc(var(--space-4) + var(--size-step-marker) + var(--space-3));
+  opacity: 0;
+  transform: translateY(calc(var(--enter-shift) * -1));
+  transition:
+    opacity var(--duration-fast) ease,
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.rio-step--expanded .rio-step__content {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--duration-fast);
+}
+
+@media (max-width: 640px) {
+  .rio-step__content {
+    padding-left: var(--space-4);
+  }
+
+
+  .rio-step__meta {
+    display: none;
+  }
+}

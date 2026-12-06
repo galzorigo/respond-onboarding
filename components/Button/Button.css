@@ -1,0 +1,140 @@
+.rio-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-snug);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.rio-button:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+}
+
+.rio-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Loading is busy, not unavailable. Keep full colour. */
+.rio-button--loading:disabled {
+  cursor: progress;
+  opacity: 1;
+}
+
+/* Sizes */
+.rio-button--sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-2-5);
+  font-size: var(--text-sm);
+}
+
+.rio-button--md {
+  height: var(--size-control-md);
+  padding: 0 var(--space-3-5);
+  font-size: var(--text-md);
+}
+
+.rio-button--full {
+  width: 100%;
+}
+
+/* Variants */
+.rio-button--primary {
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-button);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rio-button--primary:hover:not(:disabled) {
+    background: var(--color-bg-primary-hover);
+  }
+}
+
+.rio-button--secondary {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rio-button--secondary:hover:not(:disabled) {
+    background: var(--color-bg-subtle);
+  }
+}
+
+.rio-button--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rio-button--ghost:hover:not(:disabled) {
+    background: var(--color-bg-hover);
+    color: var(--color-text-strong);
+  }
+}
+
+/* Subtle: a quiet grey fill, for secondary links grouped together */
+.rio-button--subtle {
+  background: var(--color-bg-hover);
+  color: var(--color-text-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rio-button--subtle:hover:not(:disabled) {
+    background: var(--color-bg-pressed);
+  }
+}
+
+/* Content */
+.rio-button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.rio-button__icon {
+  display: inline-flex;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.rio-button__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Loading keeps the width by hiding the content, not removing it */
+.rio-button--loading .rio-button__content {
+  visibility: hidden;
+}
+
+.rio-button__spinner {
+  position: absolute;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  border: var(--border-width-thick) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: rio-spin 0.6s linear infinite;
+}
+
+@keyframes rio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

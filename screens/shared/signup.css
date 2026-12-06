@@ -1,0 +1,80 @@
+/* Sign up screens. Layout and text only. Tokens only.
+   Shared by sign up step 1 (improved-step) and step 2 (second-screen). */
+
+/* Sign up screens have no NavRail and centre the page. */
+.signup {
+  max-width: var(--size-content-max);
+  margin: 0 auto;
+  padding: var(--space-16) var(--space-6) var(--space-10);
+}
+
+.signup__header {
+  margin-bottom: var(--space-8);
+}
+
+.signup__step {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}
+
+.signup__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-strong);
+  text-wrap: balance;
+}
+
+.signup__lede {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.signup__questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.signup__follow-up {
+  margin-top: var(--space-3);
+  max-width: 28rem;
+}
+
+.signup__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.signup__actions--end {
+  justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+  .signup {
+    padding: var(--space-8) var(--space-4) var(--space-10);
+  }
+
+  .signup__title {
+    font-size: var(--text-xl);
+  }
+
+  /* Back stays compact, Continue fills the rest so it is easy to reach. */
+  .signup__actions {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+
+  .signup__actions--end {
+    grid-template-columns: 1fr;
+  }
+}

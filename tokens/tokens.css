@@ -1,0 +1,263 @@
+/*
+  Design tokens. The single source of truth for colour, type, spacing,
+  radius, shadow and motion.
+
+  Two layers:
+    1. Primitives (--gray-*, --blue-*, ...)  raw values. Only used in this file.
+    2. Semantic (--color-*, --space-*, --text-*, ...)  what components use.
+
+  Rule: components and screens use semantic tokens only. Never a raw hex,
+  rgb or px value. `npm run check:tokens` enforces this.
+*/
+
+@import '@fontsource-variable/inter';
+
+:root {
+  /* ── Primitives ─────────────────────────────────────────── */
+  --white: #ffffff;
+  --gray-25: #fbfbfb;
+  --gray-50: #f7f7f8;
+  --gray-100: #f2f2f3;
+  --gray-150: #ececee;
+  --gray-200: #e4e4e7;
+  --gray-300: #d4d4d8;
+  --gray-400: #a1a1aa;
+  --gray-500: #71717a;
+  --gray-600: #52525b;
+  --gray-700: #3f3f46;
+  --gray-800: #27272a;
+  --gray-900: #18181b;
+
+  --black-a04: rgb(0 0 0 / 0.04);
+  --black-a06: rgb(0 0 0 / 0.06);
+  --black-a08: rgb(0 0 0 / 0.08);
+  --black-a14: rgb(0 0 0 / 0.14);
+  --black-a24: rgb(0 0 0 / 0.24);
+
+  --blue-50: #eef3ff;
+  --blue-100: #dbe5ff;
+  --blue-200: #bccfff;
+  --blue-500: #3a6df0;
+  --blue-600: #2b5ad8;
+  --blue-700: #2147b0;
+
+  --purple-50: #f4eefc;
+  --purple-100: #e9dcfa;
+  --purple-500: #9a5ce6;
+  --purple-600: #8546d4;
+  --orchid-500: #b054de;
+  --orchid-500-a15: #b054de26;
+
+  --green-50: #ebf8f0;
+  --green-100: #d3f0de;
+  --green-500: #1f9d55;
+  --green-600: #17834a;
+
+  --amber-50: #fff7e6;
+  --amber-500: #c98306;
+  --red-50: #fdeeee;
+  --red-500: #d93838;
+
+  /* ── Colour: surfaces ───────────────────────────────────── */
+  --color-bg-app: var(--white);
+  --color-bg-rail: var(--gray-25);
+  --color-bg-surface: var(--white);
+  --color-bg-subtle: var(--gray-50);
+  --color-bg-hover: var(--black-a04);
+  --color-bg-pressed: var(--black-a06);
+  --color-bg-selected: var(--black-a06);
+  --color-bg-accent: var(--blue-500);
+  --color-bg-accent-hover: var(--blue-600);
+  --color-bg-accent-subtle: var(--blue-50);
+  --color-bg-highlight-subtle: var(--orchid-500-a15);
+  --color-bg-success: var(--green-500);
+  --color-bg-success-subtle: var(--green-50);
+  --color-bg-warning-subtle: var(--amber-50);
+  --color-bg-danger-subtle: var(--red-50);
+  --color-bg-inverse: var(--gray-900);
+  --color-bg-primary: var(--blue-500);
+  --color-bg-primary-hover: var(--blue-600);
+  --color-bg-badge: var(--black-a06);
+
+  /* ── Colour: text and icons ─────────────────────────────── */
+  --color-text: var(--gray-700);
+  --color-text-strong: var(--gray-900);
+  --color-text-muted: var(--gray-500);
+  --color-text-subtle: var(--gray-400);
+  --color-text-on-accent: var(--white);
+  --color-text-on-inverse: var(--white);
+  --color-text-on-primary: var(--white);
+  --color-text-badge: var(--gray-600);
+  --color-text-accent: var(--blue-600);
+  --color-text-highlight: var(--orchid-500);
+  --color-text-success: var(--green-600);
+  --color-text-warning: var(--amber-500);
+  --color-text-danger: var(--red-500);
+  --color-icon: var(--gray-500);
+  --color-icon-strong: var(--gray-900);
+
+  /* ── Colour: borders, rings, focus ──────────────────────── */
+  --color-border: var(--black-a08);
+  --color-border-strong: var(--black-a14);
+  --color-border-accent: var(--blue-500);
+  --color-border-success: var(--green-500);
+  --color-border-danger: var(--red-500);
+  --color-border-selected: var(--blue-500);
+  --color-border-hover: var(--black-a24);
+  --color-ring-track: var(--black-a08);
+  --color-ring-fill: var(--blue-500);
+  --color-ring-fill-complete: var(--green-500);
+  --color-halo-accent: var(--blue-100);
+  --color-focus-ring: var(--blue-200);
+
+  /* ── Spacing (4px grid) ─────────────────────────────────── */
+  --space-0: 0;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  --size-icon-xs: 14px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-control-sm: 30px;
+  --size-control-md: 36px;
+  --size-nav-item: 36px;
+  --size-nav-logo: 36px;
+  --size-rail: 72px;
+  --size-bottom-bar: 64px;
+  --size-step-marker: 20px;
+  --size-content-max: 760px;
+  --size-chat-log: 320px;
+  --border-width: 1px;
+  --border-width-thick: 2px;
+  --halo-width: 4px;
+  --focus-ring-width: 3px;
+
+  /* ── Radius ─────────────────────────────────────────────── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 999px;
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 22px;
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-tight: -0.025em;
+  --tracking-snug: -0.011em;
+  --tracking-normal: 0;
+
+  /* ── Elevation ──────────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-button: 0 1px 2px rgb(33 71 176 / 0.24), inset 0 1px 0 rgb(255 255 255 / 0.14);
+  --shadow-lg: 0 16px 40px rgb(19 19 22 / 0.12);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  /* Curves from Emil Kowalski's animation guide. Never ease-in on UI. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-press: 140ms; /* button press feedback */
+  --duration-fast: 150ms; /* hover, colour, tooltips */
+  --duration-normal: 200ms; /* accordions, small panels */
+  --duration-slow: 250ms; /* larger panels */
+  --duration-celebrate: 500ms; /* rare moments, a step completing */
+
+  --tooltip-delay: 400ms;
+  --stagger-step: 40ms;
+
+  /* Movement amounts. Reduced motion sets these to none, keeps fades. */
+  --press-scale: 0.97;
+  --enter-scale: 0.97;
+  --enter-shift: 6px;
+}
+
+/* Phones. Bigger touch targets. */
+@media (max-width: 640px) {
+  :root {
+    --size-control-md: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+    --enter-scale: 1;
+    --enter-shift: 0px;
+    --stagger-step: 0ms;
+  }
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-bg-app);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-snug);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--space-0-5);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

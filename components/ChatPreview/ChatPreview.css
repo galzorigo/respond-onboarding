@@ -1,0 +1,311 @@
+.rio-chat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Header */
+.rio-chat__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.rio-chat__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-highlight-subtle);
+  color: var(--color-text-highlight);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.rio-chat__who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rio-chat__name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-text-strong);
+}
+
+.rio-chat__channel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.rio-chat__channel-icon {
+  display: inline-flex;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.rio-chat__channel-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.rio-chat__tag {
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-badge);
+  color: var(--color-text-badge);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+}
+
+/* Messages */
+.rio-chat__log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: var(--size-chat-log);
+  padding: var(--space-4) var(--space-3);
+  overflow-y: auto;
+  background: var(--color-bg-subtle);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.rio-chat__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 80%;
+  /* Messages arrive once each, so a short entrance is fine */
+  animation: rio-chat-in var(--duration-normal) var(--ease-out) both;
+}
+
+.rio-chat__row--customer {
+  align-self: flex-start;
+  align-items: flex-start;
+  transform-origin: bottom left;
+}
+
+.rio-chat__row--agent {
+  align-self: flex-end;
+  align-items: flex-end;
+  transform-origin: bottom right;
+}
+
+@keyframes rio-chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-shift)) scale(var(--enter-scale));
+  }
+}
+
+.rio-chat__bubble {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.rio-chat__row--customer .rio-chat__bubble {
+  border: var(--border-width) solid var(--color-border);
+  border-bottom-left-radius: var(--radius-xs);
+  background: var(--color-bg-surface);
+  color: var(--color-text-strong);
+}
+
+.rio-chat__row--agent .rio-chat__bubble {
+  border-bottom-right-radius: var(--radius-xs);
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-primary);
+}
+
+.rio-chat__time {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+/* Typing dots */
+.rio-chat__typing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: calc(var(--text-md) * var(--leading-snug) + var(--space-2) * 2 + var(--border-width) * 2);
+}
+
+.rio-chat__typing span {
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-radius: var(--radius-full);
+  background: var(--color-text-subtle);
+  animation: rio-chat-dot 1s ease-in-out infinite;
+}
+
+.rio-chat__typing span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.rio-chat__typing span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes rio-chat-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rio-chat__typing span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Footer */
+.rio-chat__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.rio-chat__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+}
+
+.rio-chat__suggestion {
+  max-width: 100%;
+  padding: var(--space-1-5) var(--space-2-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rio-chat__suggestion:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-bg-subtle);
+  }
+}
+
+.rio-chat__suggestion:active {
+  transform: scale(var(--press-scale));
+}
+
+.rio-chat__composer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.rio-chat__composer:focus-within {
+  border-color: var(--color-border-accent);
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--color-focus-ring);
+}
+
+.rio-chat__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--size-control-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-strong);
+  font: inherit;
+  font-size: var(--text-md);
+  letter-spacing: var(--tracking-snug);
+}
+
+.rio-chat__input:focus {
+  outline: none;
+}
+
+.rio-chat__input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.rio-chat__send {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-pressed);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.rio-chat__send[data-ready] {
+  background: var(--color-bg-primary);
+  color: var(--color-text-on-primary);
+  box-shadow: var(--shadow-button);
+}
+
+.rio-chat__send:active {
+  transform: scale(var(--press-scale));
+}
+
+.rio-chat__send svg {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* iOS Safari zooms into inputs under 16px. Keep it from happening on phones. */
+@media (max-width: 640px) {
+  .rio-chat__input {
+    font-size: var(--text-lg);
+  }
+}

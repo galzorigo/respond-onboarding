@@ -1,0 +1,90 @@
+.rio-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.rio-field__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-strong);
+}
+
+.rio-field__tag {
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-hover);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+}
+
+.rio-field__input {
+  width: 100%;
+  height: var(--size-control-md);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-xs);
+  color: var(--color-text-strong);
+  font: inherit;
+  font-size: var(--text-md);
+  letter-spacing: var(--tracking-snug);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.rio-field__input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rio-field:not(.rio-field--disabled):not(.rio-field--error) .rio-field__input:hover:not(:focus) {
+    border-color: var(--color-text-subtle);
+  }
+}
+
+.rio-field__input:focus {
+  outline: none;
+  border-color: var(--color-border-accent);
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--color-focus-ring);
+}
+
+.rio-field--error .rio-field__input {
+  border-color: var(--color-border-danger);
+}
+
+.rio-field--disabled .rio-field__input {
+  background: var(--color-bg-subtle);
+  box-shadow: none;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.rio-field__message {
+  min-height: calc(var(--text-sm) * var(--leading-snug));
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.rio-field--error .rio-field__message {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-danger);
+}
+
+/* iOS Safari zooms into inputs under 16px. Keep it from happening on phones. */
+@media (max-width: 640px) {
+  .rio-field__input {
+    font-size: var(--text-lg);
+  }
+}
