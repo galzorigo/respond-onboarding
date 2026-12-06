@@ -10,6 +10,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   // Relative paths, so the build works on GitHub Pages under /respond-onboarding/
   base: './',
+  // Multi page app. Unknown paths 404 instead of falling back to the hub,
+  // which made relative links stack up (/screens/screens/...).
+  appType: 'mpa',
   plugins: [react()],
   server: { port: 3003 },
   build: {

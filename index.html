@@ -39,8 +39,15 @@
       <p>Product designer assessment</p>
       <a href="./screens/improved-step/">Prototype<span>Starts at sign up and ends at your first reply</span></a>
       <a href="./screens/improved-step/?start=setup">Getting started only<span>Skip sign up and go straight to the fix</span></a>
-      <a href="./storybook/">Storybook<span>Every component and its states</span></a>
+      <a id="storybook-link" href="./storybook/">Storybook<span>Every component and its states</span></a>
       <a href="./screens/second-screen/">Second screen<span>Built by an AI tool from the component docs</span></a>
     </main>
+    <script type="module">
+      // Locally Storybook runs on its own server (npm run storybook, port 6006).
+      // The deployed site serves it from ./storybook/.
+      if (import.meta.env.DEV) {
+        document.getElementById('storybook-link').href = `http://${location.hostname}:6006/`
+      }
+    </script>
   </body>
 </html>
